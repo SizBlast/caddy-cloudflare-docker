@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  caddy:
+    build: .
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      CLOUDFLARE_API_TOKEN: "${CLOUDFLARE_API_TOKEN}"
+    volumes:
+      - /var/caddy/Caddyfile:/etc/caddy/Caddyfile
+      - /var/caddy/data:/data
+      - /var/caddy/config:/config
